@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div th:fragment="card(p)" class="paper-thumbnail">
+        <div class="thumbnail-image">
+                        <picture>
+                            <!-- PHONE -->
+                            <source media="(max-width: 768px)" th:srcset="@{${subject.thumbfolder + '/' + p.thumb}}" srcset="">
+                            <!-- PC / LAPTOP -->
+                            <source media="(min-width: 769px)" th:srcset="@{${subject.folder + '/' + p.file}}" srcset="">
+                            <!-- FALLBACK -->
+                            <img alt="July 2026" loading="lazy"
+                                                   th:src="@{${subject.folder + '/' + p.file}}">
+                        </picture>
+                    </div>
+                    <div class="thumbnail-info">
+                        <div class="thumbnail-title" th:text="${p.label}"></div>
+                        <div class="thumbnail-meta">
+                            <span class="meta-badge" th:onclick="|openModal('@{${subject.folder + '/' + p.file}}')|">View</span>
+                            <a class="meta-badge" download th:href="@{${subject.folder + '/' + p.file}}">Download</a>
+                        </div>
+                    </div>
+        </div>
+    </body>
+</html>

@@ -1,9 +1,26 @@
 package org.sharma.lnct.Controller;
 
+import org.sharma.lnct.model.Catalog;
+import org.sharma.lnct.model.Subject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 @Controller
 public class HomeController {
+
+    public final Catalog catalog;
+
+    HomeController(Catalog catalog) {
+        this.catalog = catalog;
+    }
+
+
+    
     @GetMapping("/")
     public String home(){
         return "index";
@@ -13,9 +30,14 @@ public class HomeController {
         return "semester/1st-sem";
     }
 
-    @GetMapping("/midsem-papers/bt201")
-    public String bt201(){
-        return "midsem-papers/1st_sem/bt201";
+    @GetMapping("/midsem-papers/{subject_code}")
+    public String bt201(@PathVariable("subject_code") String subject_code, Model model){
+        Subject s = catalog.subjects().get(subject_code);
+        if(s==null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        model.addAttribute("subject", s);
+        return "subject";
     }
 
     @GetMapping("/midsem-papers/bt102")

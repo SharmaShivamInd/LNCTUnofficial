@@ -1,0 +1,33 @@
+catalog:
+  subjects:
+    bt201:
+      code: BT-201
+      name: Engineering Physics
+      folder: /images/1st-sem
+      thumbfolder: /images/thumbnails
+      papers:
+        - label: Nov 2026
+          midsem: 1
+          file: /bt201_nov26.jpeg
+          thumb: /bt201_nov26.webp
+        - label: July 2026
+          midsem: 2
+          file: /bt201_july26.jpeg
+          thumb: /bt201_july26.webp
+        - label: December 2025
+          midsem: 2
+          file: /bt201_dec25.webp
+          thumb: /bt201_dec25.webp
+        - label: May 2026
+          midsem: 1
+          file: /bt201_may26.webp
+          thumb: /bt201_may26.webp
+        - label: October 2025
+          midsem: 1
+          file: /bt201_oct25.webp
+          thumb: /bt201_oct25.webp
+        - label: May 2024
+          midsem: 1
+          file: /bt201_may24.webp
+          thumb: /bt201_may24.webp
+        
